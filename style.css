@@ -169,3 +169,9 @@ dialog::backdrop { background: #20342955; }
 
 h1 .app-home{display:inline;font:inherit;letter-spacing:inherit;color:inherit;background:none;padding:0;margin:0;border:0;white-space:inherit;text-decoration:none;cursor:pointer}
 h1 .app-home:hover,h1 .app-home:focus-visible{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.17em}
+.brand { color:var(--forest); }
+@media(max-width:520px) {
+  .masthead-inner { height:auto; min-height:54px; flex-wrap:wrap; gap:4px; }
+  .brand { font-size:18px; gap:6px; }
+  .guide-button { padding-inline:2px; }
+}

@@ -1,12 +1,14 @@
-# Dedekind-Hasse arrangements
+# Division covers
 
-Interactive visualization of Euclidean and Dedekind-Hasse arrangements in imaginary quadratic fields.
+[Explore division covers](https://visual-algebra.github.io/division-covers/) · [Euclid’s trap](https://visual-algebra.github.io/euclids-trap/) · [Generalized division algorithms](https://visual-algebra.github.io/dh-algorithm/)
+
+A division arrangement is a division cover when its open disks cover the complex plane. An inertial division cover uses only products of inert primes as denominators, including the empty product 1. The Ugly Sweater Theorem says that an imaginary quadratic integer ring is a PID exactly when it admits an inertial division cover. This explorer uses inertial denominators throughout.
 
 ## Open the app
 
 In the local project folder, double-click [index.html](index.html) to open the explorer in your browser. The scripts and stylesheet sit beside it, and everything runs locally.
 
-## Dedekind–Hasse explorer
+## Division cover explorer
 
 Choose a squarefree integer $m<0$ from a short list that includes $-19$, $-43$, $-67$, and $-163$, or enter a custom value. The plot shows disks in the complex plane for the ring of integers $R_m$.
 

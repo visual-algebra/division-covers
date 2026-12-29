@@ -37,7 +37,7 @@
     el("finding").innerHTML = `<math><msub><mi>R</mi><mn>${signed(field.m)}</mn></msub></math>` + conclusion;
     el("explanation").textContent = unit
       ? "Every point is strictly within one unit of a ring element. Choosing that element as the quotient makes the remainder smaller in norm."
-      : "The selected Dedekind–Hasse disks cover the plane. The Dedekind–Hasse criterion then implies that every ideal is principal." +
+      : "These disks form an inertial division cover. By the Ugly Sweater Theorem, every ideal is principal." +
         (gap ? " The unit disks alone leave an open gap. By Euclid’s trap this rules out every Euclidean algorithm for this ring." : "");
     el("discovery").hidden = false;
   }
