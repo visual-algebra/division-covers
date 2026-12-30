@@ -220,3 +220,7 @@ h1 .app-home:hover,h1 .app-home:focus-visible{text-decoration:underline;text-dec
   .app-title { padding:0; border:0; }
   #open-guide { padding-inline:2px; }
 }
+
+#home-link { border:0; background:transparent; gap:7px; font-weight:550; padding:7px; }
+#home-link:hover span { text-decoration:underline; text-underline-offset:3px; }
+@media(max-width:650px) { .ring-menu { grid-template-columns:repeat(2,minmax(0,1fr)); } }
