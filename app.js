@@ -38,7 +38,7 @@
     const gap = unitCoverHasOpenGap();
     const conclusion = unit ? " is norm-Euclidean." : gap
       ? " is a principal ideal domain but is not Euclidean." : " is a principal ideal domain.";
-    el("finding").innerHTML = `<math><msub><mi>R</mi><mn>${signed(field.m)}</mn></msub></math>` + conclusion;
+    el("finding").innerHTML = `<span class="math">R<sub>${signed(field.m)}</sub></span>` + conclusion;
     el("explanation").textContent = unit
       ? "Every point is strictly within one unit of a ring element. Choosing that element as the quotient makes the remainder smaller in norm."
       : "These disks form an inertial division cover. By the Ugly Sweater Theorem, every ideal is principal." +
@@ -269,6 +269,7 @@
   });
 
   function showBasis() {
+    RingGallery.links(field.m);
     const radical = field.m === -1 ? "<mi>i</mi>" : "<msqrt><mn>" + signed(field.m) + "</mn></msqrt>";
     const omega = field.shift ? "<mfrac><mrow><mn>1</mn><mo>+</mo>" + radical + "</mrow><mn>2</mn></mfrac>" : radical;
     el("basis").innerHTML = `<span class="basis-row"><math displaystyle="true"><msub><mi>R</mi><mn>${signed(field.m)}</mn></msub><mo>=</mo><mi>ℤ</mi><mo>+</mo><mi>ℤ</mi><mi>ω</mi><mo>,</mo><mspace width="1.1em"/><mi>ω</mi><mo>=</mo>${omega}</math></span>
@@ -364,6 +365,11 @@
   });
 
   el("limit").value = String(limit);
+  RingGallery.setup(() => field.m, (m,extended) => {
+    if (extended && customLimit !== null) customLimit = Math.max(customLimit,DH.minkowskiLimit(DH.fieldFor(m)));
+    el("field").dispatchEvent(new Event("change"));
+    if (extended) el("minkowski").click();
+  });
   showBasis();
   updateChoices();
 })();

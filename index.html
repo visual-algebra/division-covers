@@ -5,10 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f7ef">
   <title>Division covers</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=rings1">
   <script defer src="math.js"></script>
-  <script defer src="plot.js"></script>
-  <script defer src="app.js?v=ring-link"></script>
+  <script defer src="plot.js?v=rings1"></script>
+  <script defer src="rings.js"></script>
+  <script defer src="app.js?v=rings1"></script>
   <script async src="https://gc.zgo.at/count.js" data-goatcounter="https://visual-algebra.goatcounter.com/count"></script>
   <style>
     .va-footer .va-author, .va-footer .va-social { display: flex; align-items: center; justify-content: center }
@@ -61,17 +62,21 @@
   </style>
 </head>
 <body>
-  <header class="masthead">
+  <header class="masthead" id="top">
     <div class="masthead-inner">
-      <a class="brand" style="text-decoration:none" href="https://visual-algebra.github.io/"><svg aria-hidden="true" class="va-topic-icon" width="29" height="29" style="flex:none" viewBox="0 0 44 44"><rect width="44" height="44" rx="11" fill="#224f40"/><g fill="none" stroke="#dae5c7"><circle cx="16.5" cy="22" r="14.3"/><circle cx="27.5" cy="22" r="14.3"/></g><circle cx="22" cy="22" r="2" fill="#f4e1a4"/></svg>Visual Algebra</a>
-      <a style="margin-left:auto;margin-right:10px;color:inherit;font-size:13px" href="https://visual-algebra.github.io/beyond-euclid/">Beyond Euclid</a>
+      <div class="app-identity"><a class="brand" style="text-decoration:none" href="https://visual-algebra.github.io/"><svg aria-hidden="true" class="va-topic-icon" width="29" height="29" style="flex:none" viewBox="0 0 44 44"><rect width="44" height="44" rx="11" fill="#224f40"/><g fill="none" stroke="#dae5c7"><circle cx="16.5" cy="22" r="14.3"/><circle cx="27.5" cy="22" r="14.3"/></g><circle cx="22" cy="22" r="2" fill="#f4e1a4"/></svg>Visual Algebra</a><a class="app-title" href="#top">Division covers</a></div>
+      <nav class="ring-menu" aria-label="App menu">
+        <button id="open-rings" aria-haspopup="dialog"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="2" width="6" height="6" rx="1"/><rect x="12" y="2" width="6" height="6" rx="1"/><rect x="2" y="12" width="6" height="6" rx="1"/><rect x="12" y="12" width="6" height="6" rx="1"/></svg>Ring gallery</button>
+        <a id="beyond-link" target="_blank" rel="noopener noreferrer" title="Open Beyond Euclid in a new tab"><span>Beyond Euclid</span><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7M21 3 10 14M10 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg></a>
+        <a id="related-link" target="_blank" rel="noopener noreferrer" title="Open Euclid’s Trap in a new tab"><span>Euclid’s Trap</span><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7M21 3 10 14M10 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg></a>
+      </nav>
       <button id="open-guide" class="quiet-button guide-button"><span class="book-icon" aria-hidden="true">?</span> Quick guide</button>
     </div>
   </header>
   <main>
     <div class="intro">
       <h1><button type="button" onclick="window.scrollTo(0,0)" class="app-home" title="Home">Division covers</button></h1>
-      <p>Explore disks of radius <math><mn>1</mn><mo>/</mo><mi>p</mi></math> centered on the scaled lattice <math><mo>(</mo><mn>1</mn><mo>/</mo><mi>p</mi><mo>)</mo><msub><mi>R</mi><mi>m</mi></msub></math> in the complex plane, using 1 and products of inert primes. Can you build an inertial division cover?</p>
+      <p>Explore disks of radius <span class="math">1/p</span> centered on the scaled lattice <span class="math">(1/p)R<sub>m</sub></span> in the complex plane, using 1 and products of inert primes. Can you build an inertial division cover?</p>
     </div>
     <div class="workspace">
       <div class="results">
@@ -177,6 +182,12 @@
       <small class="va-credit">The educational materials are licensed under <a rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank">Creative Commons CC BY-NC 4.0</a> for noncommercial use with attribution. <button type="button" id="va-open" aria-haspopup="dialog">How to cite</button>
     </small>
   </footer>
+  <dialog id="ring-gallery" aria-labelledby="ring-title">
+    <div class="dialog-head"><h2 id="ring-title">Ring gallery</h2><button class="close-dialog" aria-label="Close">×</button></div>
+    <p>Compare the unit disks, then switch to the Minkowski denominators to see how smaller disks fill the gaps. Choose a ring to open that view.</p>
+    <div id="ring-switch"><button aria-pressed="true">Unit disks</button><button aria-pressed="false">Minkowski</button></div>
+    <div id="ring-grid"></div>
+  </dialog>
   <dialog id="guide-dialog" aria-labelledby="guide-title">
     <div class="dialog-head"><h2 id="guide-title">Quick guide</h2><button class="close-dialog icon-button" aria-label="Close guide">×</button></div>
     <div class="guide-copy">
@@ -187,9 +198,9 @@
       <p>Start at <span class="math">m = −67</span> and click <b>2</b>. Halfway between the two rows of unit disks, a new row of disks appears. Click <b>2</b> again to uncover the gap.</p>
       <h3>Build an arrangement</h3>
       <p>Each number toggles one denominator. <b>Full</b> selects 1 and all products of inert primes through the limit, including single primes and repeated factors. <b>Prime</b> selects 1 and the inert primes. The limit ranges from 1 to 256.</p>
-      <p><b>Minkowski</b> selects every displayed denominator satisfying <math><mi>p</mi><mo>≤</mo><msqrt><mfrac><mrow><mo>|</mo><mi>Δ</mi><mo>|</mo></mrow><mn>3</mn></mfrac></msqrt></math>, where <math><mi>Δ</mi></math> is the field discriminant. The cutoff follows the selected field.</p>
+      <p><b>Minkowski</b> selects every displayed denominator satisfying <math><mi>p</mi><mo>≤</mo><msqrt><mfrac><mrow><mo>|</mo><mi>Δ</mi><mo>|</mo></mrow><mn>3</mn></mfrac></msqrt></math>, where <span class="math">Δ</span> is the field discriminant. The cutoff follows the selected field.</p>
       <h3>Filter the rows</h3>
-      <p>For <math><mi>p</mi><mo>&gt;</mo><mn>1</mn></math>, the coprimality rule keeps centers of height <math><mfrac><mi>k</mi><mi>p</mi></mfrac><mo>⋅</mo><mfrac><msqrt><mrow><mo>|</mo><mi>m</mi><mo>|</mo></mrow></msqrt><mn>2</mn></mfrac></math> with <span class="math">gcd(k, p) = 1</span>. With a handpicked set of layers, omitting rows can change the uncovered area.</p>
+      <p>For <span class="math">p &gt; 1</span>, the coprimality rule keeps centers of height <math><mfrac><mi>k</mi><mi>p</mi></mfrac><mo>⋅</mo><mfrac><msqrt><mrow><mo>|</mo><mi>m</mi><mo>|</mo></mrow></msqrt><mn>2</mn></mfrac></math> with <span class="math">gcd(k, p) = 1</span>. With a handpicked set of layers, omitting rows can change the uncovered area.</p>
       <h3>Measure the gaps</h3>
       <p><b>Highlight the gaps</b> colors uncovered parts of the plot yellow in all three disk styles. Zoom in to see gaps smaller than a pixel.</p>
       <p>The estimate samples one lattice period, including disks that cross its edges. If every sampled point is covered, the app automatically checks the whole period before revealing a conclusion about the ring. <b>Calculate gap proportion</b> takes a larger sample. When it finds fewer than 16 points in gaps, it also subdivides one period into rectangles. If each rectangle fits inside a selected disk, the app reports verified full coverage. Otherwise it displays bounds on the uncovered fraction.</p>
