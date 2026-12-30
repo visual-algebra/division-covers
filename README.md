@@ -1,6 +1,6 @@
 # Division covers
 
-[Explore division covers](https://visual-algebra.github.io/division-covers/) · [Euclid’s trap](https://visual-algebra.github.io/euclids-trap/) · [Generalized division algorithms](https://visual-algebra.github.io/dh-algorithm/)
+[Explore division covers](https://visual-algebra.github.io/division-covers/) · [Euclid’s trap](https://visual-algebra.github.io/euclids-trap/) · [Beyond Euclid](https://visual-algebra.github.io/beyond-euclid/)
 
 A division arrangement is a division cover when its open disks cover the complex plane. An inertial division cover uses only products of inert primes as denominators, including the empty product 1. The Ugly Sweater Theorem says that an imaginary quadratic integer ring is a PID exactly when it admits an inertial division cover. This explorer uses inertial denominators throughout.
 
