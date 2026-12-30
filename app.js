@@ -5,7 +5,11 @@
   const signed = number => String(number).replace("-", "−");
   const QUICK = 8192;
   const REFINED = 262144;
-  let field = DH.fieldFor(-67);
+  const requested = new URLSearchParams(location.search).get("m");
+  const presetField = [...el("field").options].find(option =>
+    option.value !== "custom" && option.value === requested);
+  if (presetField) el("field").value = presetField.value;
+  let field = DH.fieldFor(presetField ? Number(presetField.value) : -67);
   const maxLimit = Number(el("limit").max);
   function defaultLimit(field) {
     const eligible = DH.denominators(field, maxLimit);
